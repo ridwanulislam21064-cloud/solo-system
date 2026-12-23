@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="penalty_accessibility_desc">Enforces THE SYSTEM Total Lockdown during an active Penalty Zone, permitting only THE SYSTEM, Gemini, Google Productivity apps, PDF readers, and emergency calls.</string>
+</resources>

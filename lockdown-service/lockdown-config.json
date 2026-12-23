@@ -1,0 +1,150 @@
+{
+  "_description": "Centralized whitelist for THE SYSTEM Total Lockdown Daemon (PC). Edit safely; changes reload automatically.",
+  "flags": {
+    "allowProductivityAndPdf": true,
+    "allowUpgradeTools": true,
+    "allowGmailAndClassroom": false,
+    "allowGitHub": false,
+    "allowAndroidBuildTools": false,
+    "allowAndroidBuildDomains": false
+  },
+  "processes": {
+    "coreProtected": [
+      "System",
+      "Registry",
+      "smss",
+      "csrss",
+      "wininit",
+      "winlogon",
+      "services",
+      "lsass",
+      "svchost",
+      "dwm",
+      "explorer",
+      "fontdrvhost",
+      "sihost",
+      "taskhostw",
+      "ctfmon",
+      "conhost",
+      "StartMenuExperienceHost",
+      "ShellExperienceHost",
+      "SearchHost",
+      "RuntimeBroker",
+      "SecurityHealthService",
+      "MsMpEng",
+      "TextInputHost",
+      "audiodg",
+      "dllhost",
+      "WmiPrvSE",
+      "Lively",
+      "Lively.UI.WinUI",
+      "Lively.Watchdog",
+      "msedgewebview2"
+    ],
+    "geminiAllowed": {
+      "browsers": [
+        "brave"
+      ],
+      "geminiApps": [],
+      "_note": "Add any dedicated Gemini desktop/PWA executable name (without .exe) to geminiApps if installed."
+    },
+    "productivityAndPdfAllowed": {
+      "pdfReaders": [
+        "Acrobat",
+        "AcroRd32",
+        "SumatraPDF",
+        "FoxitPDFReader",
+        "FoxitReader",
+        "PDFXCview",
+        "PDFXEdit"
+      ],
+      "customOfficeApps": [],
+      "_note": "Add any offline .docx/.xlsx app executable names (without .exe) to customOfficeApps if needed."
+    },
+    "systemUpgradeAllowed": {
+      "antigravity": [
+        "Antigravity"
+      ],
+      "_antigravityNote": "Matched case-insensitively by process basename. If Task Manager shows distinct child helper executables for Antigravity, add their basenames here.",
+      "buildTools": [
+        "python",
+        "pythonw",
+        "py",
+        "node",
+        "npm",
+        "npx",
+        "git",
+        "WindowsTerminal",
+        "OpenConsole",
+        "powershell",
+        "pwsh",
+        "cmd"
+      ],
+      "androidBuildTools": [
+        "studio64",
+        "java",
+        "javaw",
+        "adb",
+        "gradle"
+      ]
+    }
+  },
+  "domains": {
+    "geminiCore": [
+      "gemini.google.com",
+      "bard.google.com",
+      "accounts.google.com",
+      "myaccount.google.com",
+      "oauth2.googleapis.com",
+      "gstatic.com",
+      "googleapis.com",
+      "googleusercontent.com",
+      "apis.google.com"
+    ],
+    "productivityAndPdf": [
+      "docs.google.com",
+      "sheets.google.com",
+      "slides.google.com",
+      "forms.google.com",
+      "drive.google.com",
+      "drive.usercontent.google.com",
+      "clients6.google.com",
+      "keep.google.com",
+      "calendar.google.com"
+    ],
+    "systemUpgrade": [
+      "aistudio.google.com",
+      "generativelanguage.googleapis.com",
+      "ai.google.dev",
+      "firebaseio.com",
+      "firestore.googleapis.com",
+      "identitytoolkit.googleapis.com",
+      "securetoken.googleapis.com",
+      "console.firebase.google.com",
+      "registry.npmjs.org",
+      "pypi.org",
+      "files.pythonhosted.org",
+      "nodejs.org",
+      "localhost",
+      "127.0.0.1"
+    ],
+    "optional": {
+      "gmailAndClassroom": [
+        "mail.google.com",
+        "classroom.google.com"
+      ],
+      "github": [
+        "github.com",
+        "api.github.com",
+        "objects.githubusercontent.com",
+        "raw.githubusercontent.com"
+      ],
+      "androidBuild": [
+        "dl.google.com",
+        "maven.google.com",
+        "repo.maven.apache.org",
+        "services.gradle.org"
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.sololeveling.system">
+
+    <!-- Core Total Lockdown Permissions (Samsung Galaxy A50 / One UI) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <queries>
+        <!-- Detect installed web browsers (blocked in Default Mode during Penalty Zone) -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+        <!-- Detect default phone dialer / emergency apps -->
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:label="THE SYSTEM"
+        android:supportsRtl="true">
+
+        <!-- Pillar 2 Android App Blocker: AccessibilityService -->
+        <service
+            android:name=".lockdown.PenaltyBlockerService"
+            android:exported="true"
+            android:label="THE SYSTEM — Penalty Zone Blocker"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/penalty_accessibility_config" />
+        </service>
+
+        <!-- Optional Local DNS Allowlist VPN (alternative to browser-blocking Default Mode) -->
+        <service
+            android:name=".lockdown.PenaltyVpnService"
+            android:exported="true"
+            android:label="THE SYSTEM — Penalty DNS Allowlist"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+
+    </application>
+</manifest>

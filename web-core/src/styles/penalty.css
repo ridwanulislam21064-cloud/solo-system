@@ -1,0 +1,241 @@
+/* ==========================================================================
+   3-TIER ESCALATION, CURSE OF SLOTH, PENALTY ZONE & PERMADEATH OVERLAYS
+   ========================================================================== */
+
+/* Day 1 Miss: Warning State — Yellow HUD Override */
+body[data-alert='warning'] {
+  --sys-primary: #facc15 !important;
+  --sys-secondary: #ca8a04 !important;
+  --sys-accent: #fef08a !important;
+  --sys-border: rgba(250, 204, 21, 0.9) !important;
+  --sys-border-inner: rgba(250, 204, 21, 0.42) !important;
+  --sys-glow: 0 0 32px rgba(250, 204, 21, 0.35) !important;
+}
+
+/* Day 2 Miss / Active Penalty: Blood-Red HUD Override */
+body[data-alert='penalty'] {
+  --sys-primary: #ef4444 !important;
+  --sys-secondary: #991b1b !important;
+  --sys-accent: #fca5a5 !important;
+  --sys-border: rgba(239, 68, 68, 0.95) !important;
+  --sys-border-inner: rgba(239, 68, 68, 0.5) !important;
+  --sys-glow: 0 0 38px rgba(239, 68, 68, 0.55) !important;
+}
+
+.alert-badge-warning {
+  color: #fef08a;
+}
+
+.alert-badge-curse {
+  color: #d8b4fe;
+}
+
+.alert-badge-lockdown {
+  color: #fca5a5;
+  font-weight: 700;
+}
+
+/* Full-Screen Pulsing Blood-Red Penalty Zone Takeover */
+.penalty-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at center, rgba(120, 8, 16, 0.88) 0%, rgba(16, 2, 5, 0.97) 75%);
+  animation: penaltyPulseBg 2.2s ease-in-out infinite;
+}
+
+@keyframes penaltyPulseBg {
+  0%, 100% { box-shadow: inset 0 0 80px rgba(239, 68, 68, 0.45); }
+  50% { box-shadow: inset 0 0 150px rgba(239, 68, 68, 0.85); }
+}
+
+.penalty-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 0, 0, 0.05) 0px,
+    rgba(255, 0, 0, 0.05) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+}
+
+.penalty-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 560px;
+  background: rgba(18, 3, 6, 0.94);
+  border: 2px solid #ef4444;
+  box-shadow: 0 0 55px rgba(239, 68, 68, 0.55), inset 0 0 30px rgba(153, 27, 27, 0.4);
+  padding: 26px 28px;
+  color: #fee2e2;
+}
+
+.penalty-warning-tag {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  color: #fca5a5;
+  margin-bottom: 6px;
+}
+
+.penalty-title {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 21px;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  text-shadow: 0 0 16px #ef4444;
+}
+
+.penalty-subtitle {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #fecaca;
+  line-height: 1.45;
+}
+
+.penalty-exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+.penalty-ex-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  background: rgba(80, 10, 16, 0.45);
+  border: 1px solid rgba(239, 68, 68, 0.48);
+  cursor: pointer;
+}
+
+.penalty-ex-row.done {
+  border-color: rgba(74, 222, 128, 0.65);
+  background: rgba(10, 50, 24, 0.42);
+}
+
+.penalty-ex-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.penalty-ex-left input {
+  width: 18px;
+  height: 18px;
+  accent-color: #ef4444;
+  cursor: pointer;
+}
+
+.penalty-ex-target {
+  font-family: var(--sys-mono);
+  font-size: 15px;
+  font-weight: 800;
+  color: #fca5a5;
+}
+
+.penalty-ex-row.done .penalty-ex-target {
+  color: #4ade80;
+}
+
+/* Plank Timer Box */
+.plank-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  background: rgba(45, 5, 10, 0.8);
+  border: 1px solid #f87171;
+}
+
+.plank-box.done {
+  border-color: #4ade80;
+  background: rgba(10, 46, 22, 0.55);
+}
+
+.plank-label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #fca5a5;
+}
+
+.plank-timer {
+  margin-top: 4px;
+  font-family: var(--sys-mono);
+  font-size: 32px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 0 14px #ef4444;
+}
+
+.plank-box.done .plank-timer {
+  color: #4ade80;
+  text-shadow: 0 0 14px #4ade80;
+}
+
+.penalty-footer {
+  display: flex;
+  justify-content: center;
+}
+
+.complete-penalty-btn {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 13px;
+  border-color: #4ade80;
+  color: #bbf7d0;
+  background: rgba(12, 65, 30, 0.72);
+}
+
+/* [PLAYER DEAD] Permadeath Overlay */
+.death-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(60, 0, 8, 0.94), #030002 78%);
+  padding: 20px;
+}
+
+.death-card {
+  max-width: 520px;
+  text-align: center;
+  padding: 36px 30px;
+  border: 2px solid #dc2626;
+  background: rgba(12, 2, 4, 0.95);
+  box-shadow: 0 0 70px rgba(220, 38, 38, 0.65);
+}
+
+.death-glitch {
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  color: #ef4444;
+  text-shadow: 0 0 26px rgba(239, 68, 68, 0.95);
+  margin-bottom: 14px;
+}
+
+.death-desc {
+  margin: 0 0 24px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #fecaca;
+}

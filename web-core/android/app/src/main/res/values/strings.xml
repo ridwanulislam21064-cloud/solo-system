@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Solo System</string>
+    <string name="title_activity_main">Solo System</string>
+    <string name="package_name">com.zyphase.solosystem</string>
+    <string name="custom_url_scheme">com.zyphase.solosystem</string>
+    <string name="penalty_accessibility_desc">Enforces Solo System Total Lockdown during an active Penalty Zone, permitting only Solo System, Gemini, Google Productivity apps, PDF readers, and emergency calls.</string>
+</resources>

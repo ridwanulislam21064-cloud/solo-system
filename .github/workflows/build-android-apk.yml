@@ -1,0 +1,49 @@
+name: Build Solo System Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: web-core/package-lock.json
+
+      - name: Set up Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies, build web-core, and sync Capacitor Android
+        working-directory: web-core
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+
+      - name: Build Debug APK with Gradle
+        working-directory: web-core/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload Solo-System-Android-APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Solo-System-Android-APK
+          path: web-core/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

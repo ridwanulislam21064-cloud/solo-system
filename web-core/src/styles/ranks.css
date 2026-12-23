@@ -1,0 +1,267 @@
+/* ==========================================================================
+   DRAMATIC 10-TIER RANK EVOLUTION CSS
+   Each rank dramatically transforms textures, borders, glow, typography & aura.
+   ========================================================================== */
+
+/* 1. E-RANK (Lv 1–9): Rusty, corroded dark iron plate, bolts/rivets, flickering amber-rust */
+body[data-rank='e'] {
+  --sys-primary: #c86428;
+  --sys-secondary: #7c2d12;
+  --sys-accent: #e59a54;
+  --sys-text: #e7d8c9;
+  --sys-muted: #a68a73;
+  --sys-border: rgba(194, 96, 38, 0.72);
+  --sys-border-inner: rgba(154, 74, 30, 0.45);
+  --sys-bg-panel:
+    repeating-linear-gradient(
+      135deg,
+      rgba(95, 42, 16, 0.14) 0px,
+      rgba(95, 42, 16, 0.14) 3px,
+      transparent 3px,
+      transparent 11px
+    ),
+    radial-gradient(circle at 18% 22%, rgba(145, 58, 18, 0.28), transparent 46%),
+    radial-gradient(circle at 84% 78%, rgba(110, 42, 14, 0.34), transparent 50%),
+    rgba(22, 17, 14, 0.9);
+  --sys-bg-sub: rgba(14, 11, 9, 0.76);
+  --sys-glow: 0 0 18px rgba(180, 83, 25, 0.25), inset 0 0 28px rgba(72, 26, 8, 0.65);
+  --sys-text-glow: 0 0 8px rgba(200, 100, 40, 0.48);
+}
+
+body[data-rank='e'] .system-frame {
+  border-width: 2px;
+  animation: rustFlicker 5.5s infinite ease-in-out;
+}
+
+@keyframes rustFlicker {
+  0%, 92%, 100% { border-color: rgba(194, 96, 38, 0.72); }
+  94% { border-color: rgba(130, 56, 20, 0.35); }
+  96% { border-color: rgba(235, 130, 52, 0.88); }
+  98% { border-color: rgba(145, 65, 25, 0.45); }
+}
+
+/* 2. D-RANK (Lv 10–19): Forged dark steel frame, muted slate-blue glow, cleaner edges */
+body[data-rank='d'] {
+  --sys-primary: #6d94bd;
+  --sys-secondary: #3b5575;
+  --sys-accent: #a8cbe8;
+  --sys-text: #dde8f3;
+  --sys-muted: #86a0b8;
+  --sys-border: rgba(109, 148, 189, 0.65);
+  --sys-border-inner: rgba(109, 148, 189, 0.34);
+  --sys-bg-panel:
+    linear-gradient(180deg, rgba(28, 38, 52, 0.88), rgba(14, 20, 29, 0.92));
+  --sys-bg-sub: rgba(10, 16, 24, 0.72);
+  --sys-glow: 0 0 20px rgba(91, 127, 166, 0.24);
+  --sys-text-glow: 0 0 10px rgba(109, 148, 189, 0.45);
+}
+
+body[data-rank='d'] .system-frame {
+  border-width: 2px;
+}
+
+/* 3. C-RANK (Lv 20–34): Brushed metallic alloy, sharp cyan-teal holographic lines */
+body[data-rank='c'] {
+  --sys-primary: #22d3ee;
+  --sys-secondary: #0e7490;
+  --sys-accent: #67e8f9;
+  --sys-text: #e6fbff;
+  --sys-muted: #7bb4c4;
+  --sys-border: rgba(34, 211, 238, 0.65);
+  --sys-border-inner: rgba(34, 211, 238, 0.34);
+  --sys-bg-panel:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(160deg, rgba(10, 28, 38, 0.85), rgba(5, 16, 24, 0.88));
+  --sys-bg-sub: rgba(4, 14, 22, 0.7);
+  --sys-glow: 0 0 24px rgba(34, 211, 238, 0.26);
+  --sys-text-glow: 0 0 12px rgba(34, 211, 238, 0.55);
+}
+
+/* 4. B-RANK (Lv 35–49): Polished cobalt hologram, crisp geometric corners */
+body[data-rank='b'] {
+  --sys-primary: #3b82f6;
+  --sys-secondary: #1d4ed8;
+  --sys-accent: #93c5fd;
+  --sys-text: #eaf2ff;
+  --sys-muted: #84a7db;
+  --sys-border: rgba(59, 130, 246, 0.74);
+  --sys-border-inner: rgba(96, 165, 250, 0.36);
+  --sys-bg-panel:
+    linear-gradient(155deg, rgba(8, 22, 54, 0.84), rgba(5, 12, 32, 0.88));
+  --sys-bg-sub: rgba(4, 10, 28, 0.68);
+  --sys-glow: 0 0 28px rgba(59, 130, 246, 0.34);
+  --sys-text-glow: 0 0 14px rgba(59, 130, 246, 0.65);
+}
+
+/* 5. A-RANK (Lv 50–69): Reinforced electric-blue & indigo frame, luminous wisps */
+body[data-rank='a'] {
+  --sys-primary: #6366f1;
+  --sys-secondary: #38bdf8;
+  --sys-accent: #a5b4fc;
+  --sys-text: #eef2ff;
+  --sys-muted: #939dd4;
+  --sys-border: rgba(99, 102, 241, 0.8);
+  --sys-border-inner: rgba(56, 189, 248, 0.42);
+  --sys-bg-panel:
+    radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.14), transparent 50%),
+    linear-gradient(165deg, rgba(14, 18, 56, 0.84), rgba(7, 10, 32, 0.9));
+  --sys-bg-sub: rgba(7, 9, 30, 0.68);
+  --sys-glow: 0 0 32px rgba(99, 102, 241, 0.38), 0 0 14px rgba(56, 189, 248, 0.25);
+  --sys-text-glow: 0 0 16px rgba(99, 102, 241, 0.72);
+}
+
+body[data-rank='a'] .system-frame {
+  outline: 1px solid rgba(56, 189, 248, 0.35);
+  outline-offset: 4px;
+}
+
+/* 6. S-RANK (Lv 70–99): Authentic Shadow Awakening anime UI — razor cyan borders + intense violet/magenta bottom bleed */
+body[data-rank='s'] {
+  --sys-primary: #00e5ff;
+  --sys-secondary: #a855f7;
+  --sys-accent: #67e8f9;
+  --sys-text: #f0fdff;
+  --sys-muted: #8ecae6;
+  --sys-border: rgba(0, 229, 255, 0.92);
+  --sys-border-inner: rgba(0, 229, 255, 0.42);
+  --sys-bg-panel:
+    linear-gradient(180deg, rgba(5, 16, 36, 0.82) 0%, rgba(10, 12, 34, 0.86) 62%, rgba(44, 12, 66, 0.88) 100%);
+  --sys-bg-sub: rgba(5, 12, 28, 0.66);
+  --sys-glow: 0 0 26px rgba(0, 229, 255, 0.42), 0 18px 46px rgba(168, 85, 247, 0.48);
+  --sys-text-glow: 0 0 16px rgba(0, 229, 255, 0.85), 0 0 28px rgba(168, 85, 247, 0.45);
+}
+
+body[data-rank='s'] .frame-aura-bottom {
+  opacity: 1;
+  background: radial-gradient(
+    ellipse at 50% 108%,
+    rgba(236, 72, 153, 0.36) 0%,
+    rgba(168, 85, 247, 0.3) 40%,
+    transparent 74%
+  );
+  animation: sRankPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes sRankPulse {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+/* 7. 7-STAR (Lv 100–129): Radiant celestial gold & platinum frame, 7-pointed star crests */
+body[data-rank='7star'] {
+  --sys-primary: #facc15;
+  --sys-secondary: #e2e8f0;
+  --sys-accent: #fef08a;
+  --sys-text: #fffbeb;
+  --sys-muted: #d8c88d;
+  --sys-border: rgba(250, 204, 21, 0.86);
+  --sys-border-inner: rgba(226, 232, 240, 0.44);
+  --sys-bg-panel:
+    radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.16), transparent 55%),
+    linear-gradient(170deg, rgba(28, 22, 10, 0.88), rgba(14, 12, 8, 0.92));
+  --sys-bg-sub: rgba(18, 15, 8, 0.72);
+  --sys-glow: 0 0 34px rgba(250, 204, 21, 0.36), 0 0 12px rgba(248, 250, 252, 0.25);
+  --sys-text-glow: 0 0 14px rgba(250, 204, 21, 0.75);
+}
+
+body[data-rank='7star'] .system-frame {
+  outline: 1px solid rgba(226, 232, 240, 0.45);
+  outline-offset: 4px;
+}
+
+/* 8. MONARCH (Lv 130–169): Shadow Monarch obsidian-black & deep neon-violet frame */
+body[data-rank='monarch'] {
+  --sys-primary: #a855f7;
+  --sys-secondary: #6b21a8;
+  --sys-accent: #d8b4fe;
+  --sys-text: #f5ecff;
+  --sys-muted: #b08fd4;
+  --sys-border: rgba(168, 85, 247, 0.9);
+  --sys-border-inner: rgba(147, 51, 234, 0.48);
+  --sys-bg-panel:
+    radial-gradient(circle at 50% 100%, rgba(126, 34, 206, 0.34), transparent 62%),
+    linear-gradient(180deg, rgba(9, 4, 16, 0.92), rgba(4, 1, 8, 0.96));
+  --sys-bg-sub: rgba(8, 3, 15, 0.78);
+  --sys-glow: 0 0 36px rgba(147, 51, 234, 0.48), inset 0 0 32px rgba(88, 28, 135, 0.42);
+  --sys-text-glow: 0 0 18px rgba(168, 85, 247, 0.9);
+}
+
+body[data-rank='monarch'] .frame-aura-bottom {
+  opacity: 1;
+  background: radial-gradient(ellipse at 50% 105%, rgba(147, 51, 234, 0.42), transparent 72%);
+}
+
+/* 9. RULER (Lv 170–209): Divine radiant silver-white & champagne gold sacred framing */
+body[data-rank='ruler'] {
+  --sys-primary: #fde68a;
+  --sys-secondary: #f8fafc;
+  --sys-accent: #ffffff;
+  --sys-text: #ffffff;
+  --sys-muted: #d6d3cb;
+  --sys-border: rgba(248, 250, 252, 0.88);
+  --sys-border-inner: rgba(253, 230, 138, 0.48);
+  --sys-bg-panel:
+    radial-gradient(circle at 50% -10%, rgba(254, 243, 199, 0.24), transparent 55%),
+    linear-gradient(180deg, rgba(28, 30, 38, 0.84), rgba(14, 16, 24, 0.9));
+  --sys-bg-sub: rgba(18, 20, 28, 0.68);
+  --sys-glow: 0 0 38px rgba(253, 230, 138, 0.34), 0 0 18px rgba(248, 250, 252, 0.36);
+  --sys-text-glow: 0 0 16px rgba(254, 243, 199, 0.85);
+}
+
+body[data-rank='ruler'] .system-frame {
+  outline: 1px solid rgba(253, 230, 138, 0.55);
+  outline-offset: 5px;
+}
+
+/* 10. ONE ABOVE ALL (Lv 210–250+): Transcendent cosmic mystic iridescent prismatic crystalline UI */
+body[data-rank='oaa'] {
+  --sys-primary: #f5d0fe;
+  --sys-secondary: #fbbf24;
+  --sys-accent: #fde68a;
+  --sys-text: #ffffff;
+  --sys-muted: #d8c8f5;
+  --sys-border: rgba(245, 208, 254, 0.9);
+  --sys-border-inner: rgba(251, 191, 36, 0.46);
+  --sys-bg-panel:
+    radial-gradient(circle at 18% 15%, rgba(251, 191, 36, 0.16), transparent 44%),
+    radial-gradient(circle at 82% 85%, rgba(168, 85, 247, 0.24), transparent 48%),
+    radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.1), transparent 60%),
+    rgba(10, 6, 24, 0.86);
+  --sys-bg-sub: rgba(12, 7, 28, 0.68);
+  --sys-glow:
+    0 0 36px rgba(192, 132, 252, 0.42),
+    0 0 22px rgba(251, 191, 36, 0.3),
+    inset 0 0 28px rgba(56, 189, 248, 0.18);
+  --sys-text-glow: 0 0 16px rgba(251, 191, 36, 0.8), 0 0 28px rgba(192, 132, 252, 0.65);
+}
+
+body[data-rank='oaa'] .system-frame {
+  border-image: linear-gradient(135deg, #fbbf24, #f5d0fe, #38bdf8, #a855f7, #fbbf24) 1;
+  border-width: 2px;
+  outline: 1px solid rgba(251, 191, 36, 0.42);
+  outline-offset: 5px;
+}
+
+body[data-rank='oaa'] .level-number {
+  background: linear-gradient(135deg, #fef08a 0%, #f5d0fe 48%, #7dd3fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.65));
+}
+
+body[data-rank='oaa'] .frame-aura-bottom {
+  opacity: 1;
+  background: radial-gradient(
+    ellipse at 50% 108%,
+    rgba(251, 191, 36, 0.26) 0%,
+    rgba(192, 132, 252, 0.24) 42%,
+    transparent 74%
+  );
+}

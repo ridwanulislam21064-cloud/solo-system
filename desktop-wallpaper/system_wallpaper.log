@@ -1,0 +1,14 @@
+2026-12-23 12:35:46,348 [INFO] system_wallpaper.server: Local asset server listening at http://127.0.0.1:47821/index.html (root=C:\Users\ridwa\Desktop\System_Wallpaper\web-core\dist)
+2026-12-23 12:35:46,352 [INFO] system_wallpaper.win32: Registered global hotkey Ctrl+Alt+S.
+2026-12-23 12:35:46,353 [INFO] system_wallpaper.main: Starting pywebview (EdgeChromium / WebView2) at http://127.0.0.1:47821/index.html
+2026-12-23 12:35:50,270 [WARNING] system_wallpaper.win32: Progman window not found.
+2026-12-23 12:35:50,322 [INFO] system_wallpaper.main: Switched mode -> wallpaper
+2026-12-23 13:33:21,554 [INFO] system_wallpaper.server: Local asset server listening at http://127.0.0.1:47821/index.html (root=C:\Users\ridwa\Desktop\System_Wallpaper\web-core\dist)
+2026-12-23 13:33:21,556 [WARNING] system_wallpaper.win32: Failed to register global hotkey Ctrl+Alt+S (may already be in use).
+2026-12-23 13:33:21,556 [INFO] system_wallpaper.main: Starting pywebview (EdgeChromium / WebView2) at http://127.0.0.1:47821/index.html
+2026-12-23 13:33:24,162 [INFO] system_wallpaper.win32: Located Progman child WorkerW handle (Win11 24H2+): 0x203B0
+2026-12-23 13:33:24,179 [INFO] system_wallpaper.win32: Attached HWND 0xA07EA to WorkerW 0x203B0 (1366x768)
+2026-12-23 13:33:24,189 [INFO] system_wallpaper.main: Switched mode -> wallpaper
+2026-12-23 13:33:29,534 [INFO] system_wallpaper.win32: Detached HWND 0xA07EA to Interactive Focus Mode (1366x768)
+2026-12-23 13:33:29,538 [INFO] system_wallpaper.main: Switched mode -> interactive
+2026-12-23 13:33:56,219 [INFO] system_wallpaper.main: Shutting down Solo Leveling — THE SYSTEM wallpaper host...

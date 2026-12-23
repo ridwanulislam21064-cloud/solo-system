@@ -1,0 +1,25 @@
+{
+  "rankPreview": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Rank Visual Preview",
+    "items": [
+      "Live Rank (Auto)",
+      "1. E-Rank (Lv 1-9)",
+      "2. D-Rank (Lv 10-19)",
+      "3. C-Rank (Lv 20-34)",
+      "4. B-Rank (Lv 35-49)",
+      "5. A-Rank (Lv 50-69)",
+      "6. S-Rank (Lv 70-99)",
+      "7. 7-Star (Lv 100-129)",
+      "8. Monarch (Lv 130-169)",
+      "9. Ruler (Lv 170-209)",
+      "10. One Above All (Lv 210+)"
+    ]
+  },
+  "hideDock": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Hide Bottom System Control Dock"
+  }
+}

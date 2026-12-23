@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Vite production build output (rebuilt in CI before cap sync)
+web-core/dist/
+
+# Android Gradle build outputs & local SDK paths (keep gradle/wrapper/gradle-wrapper.jar!)
+web-core/android/.gradle/
+web-core/android/build/
+web-core/android/app/build/
+web-core/android/local.properties
+
+# Optional local Firebase config override (use in-app Settings -> Cloud Sync instead)
+web-core/src/config/firebase-config.js
+
+# IDE & OS clutter
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

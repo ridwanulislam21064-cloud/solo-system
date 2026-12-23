@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solo Leveling — THE SYSTEM</title>
+  </head>
+  <body data-rank="e" data-alert="normal" data-host-mode="interactive">
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- Interactive / Wallpaper Mode Indicator (shown subtly when hosted on Windows desktop) -->
+    <div id="mode-banner" class="mode-banner hidden">
+      <span class="mode-dot"></span>
+      <span id="mode-banner-text">INTERACTIVE FOCUS MODE — Press Ctrl+Alt+S to return to Wallpaper</span>
+    </div>
+
+    <!-- Integrity Warning Toast -->
+    <div id="integrity-toast" class="integrity-toast hidden" role="alert"></div>
+
+    <!-- Total Lockdown 10s Dry-Run Live Countdown Banner -->
+    <div id="dryrun-banner" class="dryrun-banner hidden" role="status">
+      <span id="dryrun-banner-text">TOTAL LOCKDOWN DRY-RUN ACTIVE — 10s remaining</span>
+    </div>
+
+    <!-- Main HUD Stage: Positioned Center-Right so left desktop stays clear for Windows icons -->
+    <main id="hud-stage" class="hud-stage">
+      <div class="hud-layout">
+        <!-- PRIMARY HOLOGRAPHIC [ STATUS ] WINDOW -->
+        <section id="status-panel" class="system-frame status-panel" aria-label="Player Status">
+          <div class="frame-corner corner-tl" aria-hidden="true"></div>
+          <div class="frame-corner corner-tr" aria-hidden="true"></div>
+          <div class="frame-corner corner-bl" aria-hidden="true"></div>
+          <div class="frame-corner corner-br" aria-hidden="true"></div>
+          <div class="frame-aura-bottom" aria-hidden="true"></div>
+
+          <header class="panel-header">
+            <span class="header-rule"></span>
+            <h1 class="panel-title"><span class="bracket">[</span> STATUS <span class="bracket">]</span></h1>
+            <span id="maintenance-badge" class="paused-badge hidden" title="Setup / Maintenance Mode Active">PAUSED</span>
+            <span class="header-rule"></span>
+          </header>
+
+          <!-- Alert & Debuff Strip -->
+          <div id="alert-strip" class="alert-strip hidden"></div>
+
+          <!-- Day-1 Grace Period Strip -->
+          <div id="grace-banner" class="grace-banner hidden">
+            <span class="grace-text">🛡 DAY-1 GRACE PERIOD — Penalties begin tomorrow</span>
+            <button id="btn-activate-enforcement" type="button" class="sys-btn primary-btn compact-btn">
+              ACTIVATE ENFORCEMENT NOW
+            </button>
+          </div>
+
+          <!-- Total Lockdown Blocked Activity Strip -->
+          <div id="lockdown-blocked-strip" class="lockdown-blocked-strip hidden"></div>
+
+          <!-- Top Block: Large Glowing LEVEL left | NAME, JOB, TITLE, RANK right -->
+          <div class="status-top-block">
+            <div class="level-block">
+              <div id="player-level" class="level-number">1</div>
+              <div class="level-label">LEVEL</div>
+              <div class="xp-mini-wrap" title="Experience Progress">
+                <div class="xp-mini-bar"><div id="xp-bar-fill" class="xp-mini-fill"></div></div>
+                <div id="xp-text" class="xp-mini-text">0 / 112 XP</div>
+              </div>
+            </div>
+
+            <div class="identity-block">
+              <div class="id-row">
+                <span class="id-label">NAME</span>
+                <span id="player-name" class="id-value editable-name" title="Click to edit Hunter Name" tabindex="0">SUNG JINWOO</span>
+              </div>
+              <div class="id-row">
+                <span class="id-label">JOB</span>
+                <span id="player-job" class="id-value">None</span>
+              </div>
+              <div class="id-row">
+                <span class="id-label">TITLE</span>
+                <span id="player-title" class="id-value">Weakest Hunter</span>
+              </div>
+              <div class="id-row">
+                <span class="id-label">RANK</span>
+                <span id="player-rank-badge" class="rank-badge">E-RANK</span>
+              </div>
+              <div class="id-row streak-row">
+                <span class="id-label">STREAK</span>
+                <span id="player-streak" class="id-value streak-val">0 DAYS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vitals Sub-Frame: HP, MP, 12-Segment Circular FATIGUE Gauge -->
+          <div class="sub-frame vitals-frame">
+            <div class="bars-column">
+              <div class="vital-row">
+                <div class="vital-head">
+                  <span class="vital-tag hp-tag">HP</span>
+                  <span id="hp-value" class="vital-num">100 / 100</span>
+                </div>
+                <div class="vital-track">
+                  <div id="hp-bar-fill" class="vital-fill hp-fill" style="width: 100%"></div>
+                </div>
+              </div>
+
+              <div class="vital-row">
+                <div class="vital-head">
+                  <span class="vital-tag mp-tag">MP</span>
+                  <span id="mp-value" class="vital-num">100 / 100</span>
+                </div>
+                <div class="vital-track">
+                  <div id="mp-bar-fill" class="vital-fill mp-fill" style="width: 100%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fatigue-column" aria-label="Fatigue Gauge">
+              <div class="fatigue-ring-wrap">
+                <svg id="fatigue-svg" class="fatigue-svg" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                <div class="fatigue-center">
+                  <span id="fatigue-value" class="fatigue-num">0</span>
+                  <span class="fatigue-unit">%</span>
+                </div>
+              </div>
+              <div class="fatigue-label">FATIGUE</div>
+            </div>
+          </div>
+
+          <!-- Stats Sub-Frame: STR, AGI, PER, VIT, INT + Available Ability Points -->
+          <div class="sub-frame stats-frame">
+            <div id="stats-grid" class="stats-grid"></div>
+            <div class="ap-footer">
+              <span class="ap-label">AVAILABLE ABILITY POINTS</span>
+              <span id="available-points" class="ap-count">5</span>
+            </div>
+          </div>
+
+          <!-- System Event Log Line -->
+          <div id="system-log" class="system-log">
+            SYSTEM: Ready. Add your Daily Quests before the Lock-in Deadline.
+          </div>
+        </section>
+
+        <!-- DAILY QUEST PANEL -->
+        <aside id="quest-panel" class="system-frame quest-panel" aria-label="Daily Quest">
+          <div class="frame-corner corner-tl" aria-hidden="true"></div>
+          <div class="frame-corner corner-tr" aria-hidden="true"></div>
+          <div class="frame-corner corner-bl" aria-hidden="true"></div>
+          <div class="frame-corner corner-br" aria-hidden="true"></div>
+
+          <header class="panel-header compact">
+            <span class="header-rule"></span>
+            <h2 class="panel-title"><span class="bracket">[</span> DAILY QUEST <span class="bracket">]</span></h2>
+            <span class="header-rule"></span>
+          </header>
+
+          <div class="timers-grid">
+            <div class="timer-box">
+              <div class="timer-label">LOCK-IN DEADLINE</div>
+              <div id="lockin-countdown" class="timer-value">--:--:--</div>
+              <div id="lockin-badge" class="timer-sub">PENDING</div>
+            </div>
+            <div class="timer-box">
+              <div class="timer-label">MIDNIGHT RESET</div>
+              <div id="midnight-countdown" class="timer-value">--:--:--</div>
+              <div id="quest-progress-badge" class="timer-sub">0 / 0 DONE</div>
+            </div>
+          </div>
+
+          <!-- Permanent Rank-Scaled Core Daily Quests -->
+          <div class="quest-section core-quest-section">
+            <div class="quest-section-head">
+              <span class="quest-section-title">CORE DAILY QUESTS</span>
+              <div class="core-head-right">
+                <span id="core-cooldown-badge" class="cooldown-pill hidden">COOLDOWN 25s</span>
+                <button id="btn-toggle-add-core" type="button" class="sys-btn primary-btn compact-btn">+ ADD CORE</button>
+              </div>
+            </div>
+
+            <form id="add-core-form" class="add-core-form hidden" autocomplete="off">
+              <div class="add-core-row">
+                <input
+                  id="core-add-name"
+                  type="text"
+                  class="sys-input"
+                  placeholder="Quest name (e.g. Dumbbell Curls, Read 20 Pages)"
+                  maxlength="60"
+                />
+                <input
+                  id="core-add-target"
+                  type="number"
+                  min="1"
+                  max="999"
+                  value="20"
+                  class="sys-input core-target-input"
+                  placeholder="Reps"
+                  title="Target reps or minutes"
+                />
+              </div>
+              <div class="add-core-row add-core-controls">
+                <div class="core-cat-toggle" role="group" aria-label="Quest Category">
+                  <button
+                    id="core-cat-exercise"
+                    type="button"
+                    class="cat-seg-btn active"
+                    data-cat="exercise"
+                    title="Physical Exercise (High Fatigue)"
+                  >
+                    Exercise
+                  </button>
+                  <button
+                    id="core-cat-other"
+                    type="button"
+                    class="cat-seg-btn"
+                    data-cat="other"
+                    title="Other / Study (Low Fatigue)"
+                  >
+                    Other / Study
+                  </button>
+                </div>
+                <select id="core-add-mode" class="sys-input core-mode-select" aria-label="Tracking Mode">
+                  <option value="reps">Reps</option>
+                  <option value="timer">Timer (min)</option>
+                  <option value="verify">Verify Habit</option>
+                </select>
+                <button id="btn-core-add-submit" type="submit" class="sys-btn primary-btn compact-btn">+ ADD</button>
+                <button id="btn-core-add-cancel" type="button" class="sys-btn compact-btn hidden">CANCEL</button>
+              </div>
+            </form>
+
+            <ul id="core-quest-list" class="core-quest-list"></ul>
+          </div>
+
+          <!-- Custom Daily Tasks (with Lock-in Deadline & Anti-Cheat Verification) -->
+          <div class="quest-section custom-quest-section">
+            <div class="quest-section-head">
+              <span class="quest-section-title">CUSTOM DAILY TASKS</span>
+              <span id="custom-task-count" class="quest-section-meta">0 / 0</span>
+            </div>
+
+            <form id="task-form" class="task-form" autocomplete="off">
+              <input
+                id="task-input"
+                type="text"
+                class="sys-input"
+                placeholder="Add custom daily task..."
+                maxlength="90"
+              />
+              <input
+                id="task-focus-mins"
+                type="number"
+                min="0"
+                max="240"
+                class="sys-input focus-mins-input"
+                placeholder="Min"
+                title="Optional Minimum Focus Timer (minutes)"
+              />
+              <button
+                id="task-category-pill"
+                type="button"
+                class="cat-pill cat-other"
+                data-category="other"
+                title="Click to switch between Study/Other (Low Fatigue) and Exercise (High Fatigue)"
+              >
+                Study/Other
+              </button>
+              <button type="submit" class="sys-btn primary-btn">+ ADD</button>
+            </form>
+
+            <ul id="task-list" class="task-list"></ul>
+          </div>
+
+          <div class="quest-footer">
+            <span id="sync-indicator" class="sync-indicator">OFFLINE LOCAL</span>
+            <span id="miss-counter" class="miss-counter">MISSES: 0 / 3</span>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- SUBTLE SYSTEM CONTROL DOCK -->
+    <footer id="control-dock" class="control-dock">
+      <div class="dock-group">
+        <label for="rank-preview-select" class="dock-label">RANK VIEW</label>
+        <select id="rank-preview-select" class="dock-select" aria-label="Preview Rank Theme">
+          <option value="live">Live Rank (Auto)</option>
+          <option value="e">1. E-Rank (Lv 1–9)</option>
+          <option value="d">2. D-Rank (Lv 10–19)</option>
+          <option value="c">3. C-Rank (Lv 20–34)</option>
+          <option value="b">4. B-Rank (Lv 35–49)</option>
+          <option value="a">5. A-Rank (Lv 50–69)</option>
+          <option value="s">6. S-Rank (Lv 70–99)</option>
+          <option value="7star">7. 7-Star (Lv 100–129)</option>
+          <option value="monarch">8. Monarch (Lv 130–169)</option>
+          <option value="ruler">9. Ruler (Lv 170–209)</option>
+          <option value="oaa">10. One Above All (Lv 210+)</option>
+        </select>
+      </div>
+
+      <div class="dock-group">
+        <button id="btn-sim-menu" type="button" class="dock-btn danger-btn">SIMULATE PENALTY</button>
+        <button id="btn-settings" type="button" class="dock-btn">SETTINGS</button>
+        <button id="btn-hide-dock" type="button" class="dock-btn subtle-btn">[HIDE DOCK]</button>
+      </div>
+    </footer>
+
+    <!-- Tiny Restore Pill when Dock is Hidden -->
+    <button id="btn-show-dock" type="button" class="show-dock-pill hidden" title="Show System Control Dock">
+      [SYS]
+    </button>
+
+    <!-- PENALTY SIMULATOR QUICK MODAL -->
+    <div id="sim-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Penalty Simulator">
+      <div class="modal-card system-frame">
+        <header class="panel-header compact">
+          <span class="header-rule"></span>
+          <h3 class="panel-title">[ SYSTEM SIMULATOR ]</h3>
+          <span class="header-rule"></span>
+        </header>
+        <p class="modal-desc">Test penalty mechanics, lock-in enforcement, or grant XP without waiting until midnight.</p>
+        <div class="sim-actions">
+          <button id="sim-lockin-miss" type="button" class="sys-btn warn-btn">Trigger Lock-in Deadline Miss (-20 HP + Forced Quests)</button>
+          <button id="sim-day1-miss" type="button" class="sys-btn warn-btn">Day 1 Miss: Warning State + Standard Penalty + Curse of Sloth</button>
+          <button id="sim-day2-miss" type="button" class="sys-btn danger-btn">Day 2 Miss: Blood-Red Penalty Zone + Rank Demotion + 24h Lockdown</button>
+          <button id="sim-permadeath" type="button" class="sys-btn danger-btn">Day 3+ / 0 HP: Trigger [PLAYER DEAD] Permadeath</button>
+          <button id="sim-add-xp" type="button" class="sys-btn primary-btn">+250 XP (Test Level-Up & Ability Points)</button>
+        </div>
+        <div class="modal-footer">
+          <button id="sim-close" type="button" class="sys-btn">CLOSE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="System Settings">
+      <div class="modal-card system-frame settings-card">
+        <header class="panel-header compact">
+          <span class="header-rule"></span>
+          <h3 class="panel-title">[ SYSTEM SETTINGS ]</h3>
+          <span class="header-rule"></span>
+        </header>
+
+        <div class="settings-scroll">
+          <section class="settings-section">
+            <h4>System Mode, Backup &amp; Factory Reset</h4>
+            <div class="settings-row toggle-row">
+              <label for="set-maintenance-mode">Setup / Maintenance Mode (pause Lock-in &amp; Midnight penalties)</label>
+              <input id="set-maintenance-mode" type="checkbox" />
+            </div>
+            <div class="settings-row backup-actions-row">
+              <span id="backup-status-hint" class="settings-hint">Back up or restore your full progress safely as JSON.</span>
+              <div class="backup-btn-group">
+                <button id="btn-export-backup" type="button" class="sys-btn primary-btn compact-btn">Export Backup (.json)</button>
+                <button id="btn-import-backup" type="button" class="sys-btn compact-btn">Import Backup</button>
+                <input id="import-backup-file" type="file" accept=".json,application/json" class="hidden" />
+              </div>
+            </div>
+            <div class="settings-row">
+              <span class="settings-hint">Cleanly reset to Day 1 (E-Rank Lv 1, 100% HP, Grace Period active; keeps Hunter Name).</span>
+              <button id="btn-factory-reset" type="button" class="sys-btn danger-btn">RESET SYSTEM (DAY 1)</button>
+            </div>
+          </section>
+
+          <section class="settings-section">
+            <h4>Total Lockdown (PC + Phone)</h4>
+            <div class="lockdown-badges-row">
+              <span class="lockdown-badge-item">
+                PC Daemon: <strong id="lockdown-daemon-badge" class="status-pill offline">Offline</strong>
+              </span>
+              <span class="lockdown-badge-item">
+                Lockdown State: <strong id="lockdown-state-badge" class="status-pill">Paused</strong>
+              </span>
+            </div>
+            <div class="settings-row toggle-row">
+              <label for="set-lockdown-enabled">Enable Total Lockdown during Penalty Zone (default OFF)</label>
+              <input id="set-lockdown-enabled" type="checkbox" />
+            </div>
+            <p id="lockdown-lock-hint" class="settings-hint hidden">
+              Locked ON while Penalty Zone is active. Complete the Penalty Quest or run Desktop\EMERGENCY_UNLOCK.bat to unlock.
+            </p>
+            <div class="settings-row toggle-row">
+              <label for="set-allow-productivity">Allow Google Docs / Sheets / Drive &amp; PDFs</label>
+              <input id="set-allow-productivity" type="checkbox" checked />
+            </div>
+            <div class="settings-row toggle-row">
+              <label for="set-allow-upgrade">Allow System Upgrade Tools (Antigravity / AI Studio / Terminal / npm / pip)</label>
+              <input id="set-allow-upgrade" type="checkbox" checked />
+            </div>
+            <div class="settings-row toggle-row">
+              <label for="set-allow-gmail">Allow Gmail &amp; Classroom (optional)</label>
+              <input id="set-allow-gmail" type="checkbox" />
+            </div>
+            <div class="settings-row toggle-row">
+              <label for="set-allow-github">Allow GitHub (optional)</label>
+              <input id="set-allow-github" type="checkbox" />
+            </div>
+            <div class="settings-row toggle-row">
+              <label for="set-allow-android-build">Allow Android Build Tools &amp; Domains (optional)</label>
+              <input id="set-allow-android-build" type="checkbox" />
+            </div>
+            <div class="settings-row">
+              <button id="btn-dry-run-test" type="button" class="sys-btn warn-btn">TEST LOCKDOWN (10S DRY-RUN)</button>
+              <span id="dry-run-hint" class="settings-hint">Launch Start_Lockdown_Daemon.bat first to test PC proxy &amp; app guard.</span>
+            </div>
+            <div class="settings-col">
+              <label>Recently Blocked Apps &amp; Domains</label>
+              <div id="lockdown-recent-blocked" class="lockdown-recent-box">No blocked activity logged yet.</div>
+            </div>
+            <p class="settings-hint">
+              <span id="system-version-badge" class="version-badge" title="THE SYSTEM v2.1 (Android: hold 5s for emergency recovery)">THE SYSTEM v2.1</span>
+              — Gemini, Brave (proxied), Docs/Sheets/Drive, PDFs &amp; System Upgrade tools remain permitted during Penalty Zone.
+            </p>
+          </section>
+
+          <section class="settings-section">
+            <h4>Daily Lock-in Deadline</h4>
+            <div class="settings-row">
+              <label for="set-deadline-mode">Mode</label>
+              <select id="set-deadline-mode" class="sys-input">
+                <option value="same_day">Same-Day Cutoff (e.g. 10:00 AM)</option>
+                <option value="prior_night">Prior Night Cutoff (11:59 PM)</option>
+              </select>
+            </div>
+            <div class="settings-row">
+              <label for="set-deadline-time">Cutoff Time</label>
+              <input id="set-deadline-time" type="time" class="sys-input" value="10:00" />
+            </div>
+          </section>
+
+          <section class="settings-section">
+            <h4>Windows Wallpaper Host &amp; Startup</h4>
+            <div class="settings-row toggle-row">
+              <label for="set-win-startup">Launch automatically on Windows startup</label>
+              <input id="set-win-startup" type="checkbox" />
+            </div>
+            <p id="host-status-note" class="settings-hint">
+              Global Hotkey: <code>Ctrl+Alt+S</code> toggles Wallpaper Background Mode &harr; Interactive Focus Mode.
+            </p>
+          </section>
+
+          <section class="settings-section">
+            <h4>Pillar 2: Optional Windows Distraction Blocker</h4>
+            <div class="settings-row toggle-row">
+              <label for="set-blocker-enabled">Enable Distraction Blocker during Penalty Zone (OFF by default)</label>
+              <input id="set-blocker-enabled" type="checkbox" />
+            </div>
+            <div class="settings-col">
+              <label for="set-blocked-procs">Blocked Game / App Executables (one per line)</label>
+              <textarea id="set-blocked-procs" rows="3" class="sys-input" placeholder="Valorant.exe&#10;LeagueClient.exe"></textarea>
+            </div>
+            <div class="settings-col">
+              <label for="set-blocked-domains">Blocked Websites (one domain per line; hosts edit requires Admin)</label>
+              <textarea id="set-blocked-domains" rows="3" class="sys-input" placeholder="reddit.com&#10;twitch.tv"></textarea>
+            </div>
+            <button id="btn-restore-distractions" type="button" class="sys-btn">Restore All Blocked Apps/Sites Now</button>
+          </section>
+
+          <section class="settings-section">
+            <h4>Cloud Sync (PC &harr; Phone — Firebase Firestore)</h4>
+            <div class="settings-row">
+              <label for="set-sync-uid">Sync Code / User ID</label>
+              <input id="set-sync-uid" type="text" class="sys-input" placeholder="hunter-primary-001" />
+            </div>
+            <div class="settings-col">
+              <label for="set-firebase-json">Firebase Web Config JSON (paste directly from Firebase Console; leave blank for offline mode)</label>
+              <textarea
+                id="set-firebase-json"
+                rows="4"
+                class="sys-input mono"
+                placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'
+              ></textarea>
+            </div>
+            <p id="settings-sync-status" class="settings-hint">Status: Offline mode (localStorage)</p>
+          </section>
+        </div>
+
+        <div class="modal-footer">
+          <button id="settings-save" type="button" class="sys-btn primary-btn">SAVE &amp; APPLY</button>
+          <button id="settings-close" type="button" class="sys-btn">CANCEL</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY-1 FACTORY RESET CONFIRMATION MODAL -->
+    <div id="reset-confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Confirm Day 1 Reset">
+      <div class="modal-card system-frame">
+        <header class="panel-header compact">
+          <span class="header-rule"></span>
+          <h3 class="panel-title">[ CONFIRM DAY-1 RESET ]</h3>
+          <span class="header-rule"></span>
+        </header>
+        <p class="modal-desc">
+          Reset THE SYSTEM back to <strong>Day 1 (E-Rank Lv. 1, 100% HP, 0 XP, 0 Fatigue, 0 Streak)</strong>?
+          All penalties, Curse of Sloth debuffs, forced quests, tasks, and Core Quest progress will be cleared.
+          Your Hunter Name is preserved and Day-1 Grace Period protection will be enabled.
+        </p>
+        <div class="modal-footer">
+          <button id="btn-reset-cancel" type="button" class="sys-btn">CANCEL</button>
+          <button id="btn-reset-confirm" type="button" class="sys-btn danger-btn">CONFIRM DAY-1 RESET</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANTI-CHEAT VERIFY COMPLETION MODAL -->
+    <div id="verify-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Verify Task Completion">
+      <div class="modal-card system-frame verify-card">
+        <header class="panel-header compact">
+          <span class="header-rule"></span>
+          <h3 class="panel-title">[ VERIFY COMPLETION ]</h3>
+          <span class="header-rule"></span>
+        </header>
+        <div class="verify-task-summary">
+          <span id="verify-task-title" class="verify-task-name"></span>
+          <span id="verify-task-xp" class="task-xp"></span>
+        </div>
+        <p class="modal-desc">
+          Submit proof of completion (minimum 12-character Proof Note OR attach a local screenshot), then hold
+          <strong>HOLD TO VERIFY</strong> for 3 seconds. Completed tasks lock permanently.
+        </p>
+        <div class="verify-fields">
+          <div class="settings-col">
+            <label for="verify-proof-note">Proof Note (min 12 characters)</label>
+            <textarea
+              id="verify-proof-note"
+              rows="3"
+              class="sys-input"
+              placeholder="Briefly describe what you completed..."
+              maxlength="300"
+            ></textarea>
+            <span id="verify-note-count" class="verify-hint">0 / 12 chars</span>
+          </div>
+          <div class="settings-col">
+            <label for="verify-proof-file">OR Attach Local Screenshot (metadata only)</label>
+            <input id="verify-proof-file" type="file" accept="image/*" class="sys-input" />
+            <span id="verify-file-info" class="verify-hint">No file selected (only filename metadata is stored).</span>
+          </div>
+        </div>
+        <div class="verify-hold-wrap">
+          <button id="btn-hold-verify" type="button" class="sys-btn primary-btn hold-verify-btn" disabled>
+            <span id="verify-hold-progress" class="hold-progress-fill"></span>
+            <span id="verify-hold-label" class="hold-verify-label">HOLD TO VERIFY (3.0s)</span>
+          </button>
+        </div>
+        <div class="modal-footer">
+          <button id="verify-close" type="button" class="sys-btn">CANCEL</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PILLAR 1 & 2: FULL-SCREEN BLOOD-RED PENALTY ZONE TAKEOVER -->
+    <div id="penalty-overlay" class="penalty-overlay hidden" role="alertdialog" aria-modal="true" aria-label="Penalty Quest Activated">
+      <div class="penalty-scanlines" aria-hidden="true"></div>
+      <div class="penalty-card">
+        <div class="penalty-warning-tag">! DIGITAL LOCKDOWN ENGAGED !</div>
+        <h2 class="penalty-title">[WARNING: PENALTY QUEST ACTIVATED]</h2>
+        <p id="penalty-subtitle" class="penalty-subtitle">
+          SURVIVE THE PENALTY ZONE. Complete every endurance requirement and hold the Plank timer to 00:00.
+        </p>
+
+        <div id="penalty-exercise-list" class="penalty-exercise-list"></div>
+
+        <!-- Unskippable Built-in Live Plank Countdown Timer -->
+        <div class="plank-box">
+          <div class="plank-info">
+            <div class="plank-label">PLANK HOLD (UNSKIPPABLE TIMER)</div>
+            <div id="plank-timer-display" class="plank-timer">00:45</div>
+          </div>
+          <div class="plank-controls">
+            <button id="btn-plank-toggle" type="button" class="sys-btn danger-btn">START PLANK</button>
+          </div>
+        </div>
+
+        <div class="penalty-footer">
+          <button id="btn-complete-penalty" type="button" class="sys-btn complete-penalty-btn" disabled>
+            COMPLETE PENALTY QUEST
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- [PLAYER DEAD] CRITICAL RESET / PERMADEATH OVERLAY -->
+    <div id="death-overlay" class="death-overlay hidden" role="alertdialog" aria-modal="true" aria-label="Player Dead">
+      <div class="death-card">
+        <div class="death-glitch">[ PLAYER DEAD ]</div>
+        <p class="death-desc">
+          Your HP reached 0 or you failed 3 consecutive days. All streaks, titles, and rank progression have been shattered.
+        </p>
+        <button id="btn-respawn" type="button" class="sys-btn danger-btn">
+          ARISE — RESTART AT E-RANK LV. 1
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
